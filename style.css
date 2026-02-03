@@ -162,7 +162,7 @@ body {
   left: 50%;
   transform: translateX(-50%) scale(0.5);
   white-space: nowrap;            /* 👈 FORCE ONE LINE */
-   font-size: clamp(26px, 6vw, 48px);               /* 👈 BIGGER TEXT */
+   font-size: 60px;              /* 👈 BIGGER TEXT */
   font-weight: 700;
   color: #ffffff;
   opacity: 0;
@@ -210,6 +210,44 @@ body {
 .drop { animation: drop 1s ease-out forwards; }
 .candle.show { animation: candleDrop 0.8s ease-out forwards; }
 .textdrop{ animation: textdrop 1s ease-out forwards;}
+
+.smoke {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(
+    circle,
+    rgba(188, 185, 185, 0.9) 0%,
+    rgba(144, 140, 140, 0.6) 40%,
+    rgba(102, 101, 101, 0.2) 60%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+  z-index: 20; /* 👈 IMPORTANT */
+}
+
+.smoke.show {
+  animation: smokeRise 4s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-50%) translateY(0) scale(0.6);
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-90px) scale(1.8);
+  }
+}
+
 
 @keyframes drop {
   from { transform: translateX(-50%) translateY(-400px); opacity: 0; }

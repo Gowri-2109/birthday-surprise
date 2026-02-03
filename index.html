@@ -21,6 +21,7 @@
 
     <div class="candle">
         <div class="flame"></div>
+        <div class="smoke"></div>
     </div>
 
     <div class="countdown">
@@ -64,9 +65,12 @@
       if (count === 0) {
         clearInterval(timer);
         countdown.style.opacity = "0";
+flame.classList.add("off");
 
-        /* 4. Blow out flame */
-        flame.classList.add("off");
+const smoke = document.querySelector(".smoke");
+smoke.classList.add("show");
+
+
 
         /* 5. Show birthday text */
         setTimeout(() => {
