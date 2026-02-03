@@ -162,7 +162,7 @@ body {
   left: 50%;
   transform: translateX(-50%) scale(0.5);
   white-space: nowrap;            /* 👈 FORCE ONE LINE */
-  font-size: 72px;                /* 👈 BIGGER TEXT */
+   font-size: clamp(26px, 6vw, 48px);               /* 👈 BIGGER TEXT */
   font-weight: 700;
   color: #ffffff;
   opacity: 0;
@@ -175,14 +175,16 @@ body {
   transform: translateX(-50%) scale(1);
 }
 .hearts-container {
-  position: absolute;
+  position: fixed;          /* 👈 KEY FIX */
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
   overflow: hidden;
+  z-index: 999;
 }
+
 
 .heart {
   position: absolute;
