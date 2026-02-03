@@ -1,0 +1,239 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: #f7c6d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cake container */
+.cake {
+  position: relative;
+  width: 320px;
+  height: 380px;
+}
+
+/* Common layer */
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  opacity: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Bottom layer */
+.layer1 {
+  bottom: 0;
+  width: 300px;
+  height: 100px;
+  background-color: #a895f5;
+}
+
+/* Middle layer */
+.layer2 {
+  bottom: 100px;
+  width: 250px;
+  height: 80px;
+  background-color: #9982dc;
+}
+
+/* Top layer */
+.layer3 {
+  bottom: 180px;
+  width: 200px;
+  height: 65px;
+  background-color: #aa8af6;
+}
+
+/* ===== REALISTIC CREAM ===== */
+.layer::before {
+  content: "";
+  position: absolute;
+  top: 0;                /* FIXED: no gap */
+  left: 0;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(to bottom, #f3e8d2, #ede3ce);
+  border-radius: 12px 12px 8px 8px;
+  z-index: 3;
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.12);
+  filter: blur(0.4px);
+}
+
+/* Drips */
+.layer::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  background:
+    radial-gradient(circle at 12% 0, #ede3ce 10px, transparent 11px),
+    radial-gradient(circle at 30% 0, #ede3ce 14px, transparent 15px),
+    radial-gradient(circle at 50% 0, #ede3ce 9px, transparent 10px),
+    radial-gradient(circle at 70% 0, #ede3ce 13px, transparent 14px),
+    radial-gradient(circle at 88% 0, #ede3ce 11px, transparent 12px);
+  background-repeat: no-repeat;
+  z-index: 2;
+  filter: blur(0.4px);
+  animation: drip 5s ease-in-out infinite alternate;
+}
+
+/* Top layer cream thinner */
+.layer3::before { height: 14px; }
+.layer3::after  { height: 20px; }
+
+/* Drip speed variation */
+.layer1::after { animation-duration: 6s; }
+.layer2::after { animation-duration: 4.8s; }
+.layer3::after { animation-duration: 3.8s; }
+
+/* Sprinkles */
+.layer .sprinkles {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #ff6f91 3px, transparent 4px),
+    radial-gradient(circle, #ffc75f 3px, transparent 4px),
+    radial-gradient(circle, #4d96ff 3px, transparent 4px);
+  background-size: 60px 45px;
+  background-position: 10px 20px, 30px 40px, 50px 25px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ===== Candle & Flame ===== */
+.candle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 245px;
+  width: 12px;
+  height: 45px;
+  background-color: rgb(244, 97, 183);
+  opacity: 0;
+  z-index: 10;
+}
+
+.flame {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 28px;
+  background: radial-gradient(
+    circle at 50% 30%,
+    #fff7a8 20%,
+    #ffae00 45%,
+    #ff6a00 70%
+  );
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255,140,0,0.8);
+  filter: blur(0.3px);
+  animation: flicker 0.15s infinite alternate;
+}
+
+.flame.off {
+  animation: blowOut 0.4s forwards;
+}
+
+/* ===== Countdown ===== */
+.countdown {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 370px;
+  font-size: 48px;
+  font-weight: bold;
+  color: #ffffff;
+  opacity: 0;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.25);
+}
+
+.birthday-text {
+  position: absolute;
+  bottom: 370px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.5);
+  white-space: nowrap;            /* 👈 FORCE ONE LINE */
+  font-size: 72px;                /* 👈 BIGGER TEXT */
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0;
+  text-shadow: 0 4px 12px rgba(43, 41, 41, 0.3);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.birthday-text.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+.hearts-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  top: -40px;
+  font-size: 26px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.countdown,
+.birthday-text,
+.hearts {
+  opacity: 0;
+}
+
+/* ===== Animations ===== */
+.drop { animation: drop 1s ease-out forwards; }
+.candle.show { animation: candleDrop 0.8s ease-out forwards; }
+.textdrop{ animation: textdrop 1s ease-out forwards;}
+
+@keyframes drop {
+  from { transform: translateX(-50%) translateY(-400px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+@keyframes textdrop {
+  from { transform: translateX(-50%) translateY(-400px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+@keyframes candleDrop {
+  from { transform: translateX(-50%) translateY(-200px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); }
+  to   { transform: translateX(-48%) scale(1.05); }
+}
+
+@keyframes blowOut {
+  to { opacity: 0; transform: translateX(-50%) scale(0.2); }
+}
+
+@keyframes drip {
+  0% { height: 22px; }
+  50% { height: 34px; }
+  100% { height: 46px; }
+}

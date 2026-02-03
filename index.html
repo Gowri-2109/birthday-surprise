@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Surprise</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="cake">
+    <div class="layer layer1">
+        <div class="sprinkles"></div>
+    </div>
+    <div class="layer layer2">
+        <div class="sprinkles"></div>
+    </div>
+    <div class="layer layer3">
+        <div class="sprinkles"></div>
+    </div>
+
+    <div class="candle">
+        <div class="flame"></div>
+    </div>
+
+    <div class="countdown">
+        3
+    </div>
+    <div class="birthday-text">
+        Happy Birthday Divvs 🤍🎀
+    </div>
+    
+    <div class="hearts-container"></div>
+
+  </div>
+<script>
+  const layers = document.querySelectorAll(".layer");
+  const candle = document.querySelector(".candle");
+  const flame = document.querySelector(".flame");
+  const countdown = document.querySelector(".countdown");
+  const text = document.querySelector(".birthday-text");
+  const hearts = document.querySelector(".hearts");
+
+  /* 1. Cake layers */
+  setTimeout(() => layers[0].classList.add("drop"), 1000);
+  setTimeout(() => layers[1].classList.add("drop"), 2000);
+  setTimeout(() => layers[2].classList.add("drop"), 3000);
+
+  /* 2. Candle */
+  setTimeout(() => {
+    candle.classList.add("show");
+  }, 4200);
+
+  /* 3. Countdown */
+  setTimeout(() => {
+    let count = 3;
+    countdown.style.opacity = "1";
+    countdown.textContent = count;
+
+    const timer = setInterval(() => {
+      count--;
+      countdown.textContent = count;
+
+      if (count === 0) {
+        clearInterval(timer);
+        countdown.style.opacity = "0";
+
+        /* 4. Blow out flame */
+        flame.classList.add("off");
+
+        /* 5. Show birthday text */
+        setTimeout(() => {
+          text.style.opacity = "1";
+          hearts.style.opacity = "1";
+        }, 600);
+      }
+    }, 1000);
+  }, 5200);
+</script>
+<script>
+  const heartsContainer = document.querySelector(".hearts-container");
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent = ["💖","🎉","💕","💫","💗","🥳","💓","✨","💞"][Math.floor(Math.random() * 5)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  function startHearts() {
+    setInterval(createHeart, 100);   // continuous hearts
+  }
+
+  /* CALL THIS ONLY AFTER TEXT SHOWS */
+  setTimeout(startHearts, 8500); // adjust to match your sequence
+</script>
+
+
+
+
+</body>
+</html>
